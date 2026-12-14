@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
   --cream: #f8f5ef;
   --paper: #fffdf9;
   --ink: #30251f;
