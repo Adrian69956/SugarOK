@@ -38,7 +38,7 @@ export default function Home() {
         <div className="header-actions">
           <a href="#contacts">Войти</a>
           <a className="bag-link" href="#catalog" aria-label="Корзина">Корзина <span className="bag-count">0</span></a>
-          <button className="mobile-menu" aria-label="Открыть меню" onClick={() => document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })}>☰</button>
+          <a className="mobile-menu" aria-label="Перейти к каталогу" href="#catalog">☰</a>
         </div>
       </header>
 
