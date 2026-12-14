@@ -2,21 +2,21 @@ const products = [
   {
     name: "Медовик",
     detail: "Нежные медовые коржи · сметанный крем",
-    price: "от 1 800 ₽",
+    price: "Стоимость уточняется",
     tag: "Любимый вкус",
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
   },
   {
     name: "Ягодный тарт",
     detail: "Песочная основа · сезонные ягоды",
-    price: "от 1 200 ₽",
+    price: "Стоимость уточняется",
     tag: "Сезонное",
     image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85"
   },
   {
     name: "Шоколадный торт",
     detail: "Насыщенный шоколад · бархатный крем",
-    price: "от 2 400 ₽",
+    price: "Стоимость уточняется",
     tag: "Для особого случая",
     image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   }
@@ -94,7 +94,7 @@ export default function Home() {
           <div className="eyebrow">Для вашего особенного дня</div>
           <h2 className="display">Торт, который<br /><em>расскажет вашу</em><br />историю.</h2>
           <p>Мечтаете о торте, которого ещё никто не видел? Обсудим идею, подберём вкус и создадим десерт, который станет частью вашего праздника.</p>
-          <a className="button button-dark" href="mailto:hello@saharok.ru">Обсудить мой торт</a>
+          <a className="button button-dark" href="#contacts">Обсудить мой торт</a>
         </div>
       </section>
 
