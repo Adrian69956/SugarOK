@@ -252,3 +252,14 @@ button { font: inherit; }
   .account-panel { padding: 23px; }
   .account-header .nav { display: none; }
 }
+
+
+/* Owner dashboard */
+.admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.admin-grid .account-panel { min-height: 210px; }
+.admin-grid h2 { margin: 14px 0 10px; }
+.admin-icon { color: #a17c61; font: 22px var(--font-display), Georgia, serif; }
+.admin-state { display: inline-block; margin-top: 15px; color: #8a725f; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.admin-shortcut { margin: -15px 0 25px; font-size: 12px; }
+.admin-shortcut a { color: #875e43; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .admin-grid { grid-template-columns: 1fr; } }
