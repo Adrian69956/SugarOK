@@ -296,3 +296,24 @@ button { font: inherit; }
 .admin-settings { max-width:760px; }
 @media(max-width:800px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.admin-products-layout{grid-template-columns:1fr;}}
 @media(max-width:520px){.admin-tabs{gap:5px}.admin-tabs button{padding:10px 11px;font-size:9px}.admin-order-row{align-items:flex-start;flex-wrap:wrap}.admin-order-row b{margin-left:auto}}
+
+.catalog-add { margin-top:14px; min-height:42px; padding-inline:16px; font-size:9px; }
+.checkout-layout,.order-detail-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:20px; align-items:start; }
+.checkout-total { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:18px; margin-top:18px; font-size:13px; }
+.checkout-total strong { font:28px var(--font-display),Georgia,serif; }
+.order-status { display:inline-block; padding:9px 14px; background:#eee6dc; color:#6c503c; font-size:11px; margin:0 0 24px; }
+.private-address { margin-top:20px; padding:16px; background:#f5efe7; color:#4d3b30; font-size:12px; line-height:1.8; }
+.private-address p { margin-bottom:0; }
+.order-chat { display:grid; gap:12px; max-height:430px; overflow:auto; margin-bottom:20px; }
+.chat-message { max-width:90%; padding:13px 15px; background:#f3eee7; font-size:12px; line-height:1.7; }
+.chat-message.own { justify-self:end; background:#e9dfd4; }
+.chat-message p { margin:0 0 6px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.chat-message small,.customer-order-row small,.customer-notification small { color:var(--muted); font-size:9px; }
+.customer-order-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 0; border-bottom:1px solid #eee7df; font-size:11px; }
+.customer-order-row div { display:grid; gap:5px; }
+.customer-order-row b { white-space:nowrap; }
+.customer-notification { padding:13px 0; border-bottom:1px solid #eee7df; font-size:11px; }
+.customer-notification p { color:var(--muted); line-height:1.7; margin:5px 0; }
+.catalog-image-placeholder { display:grid; place-items:center; height:100%; color:#9a7055; font:italic 30px var(--font-display),Georgia,serif; }
+@media(max-width:800px){.checkout-layout,.order-detail-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.customer-order-row{align-items:flex-start;flex-wrap:wrap}.customer-order-row b{margin-left:auto}}
