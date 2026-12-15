@@ -40,7 +40,7 @@ export default function CatalogPage() {
     <main className="site-shell catalog-page">
       <div className="topline">Авторские десерты ручной работы · Новосибирск</div>
       <header className="container header">
-        <a className="brand" href="/" aria-label="сахарОК — на главную">сахар<span>ОК</span></a>
+        <div className="header-brand-group"><a className="brand" href="/" aria-label="сахарОК — на главную">сахар<span>ОК</span></a><AccountLink /></div>
         <nav className="nav" aria-label="Основная навигация">
           <a href="/catalog" aria-current="page">Каталог</a>
           <a href="/#custom">На заказ</a>
@@ -48,7 +48,6 @@ export default function CatalogPage() {
           <a href="/#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
-          <AccountLink />
           <a href="/#contacts">Связаться</a>
           <a className="mobile-menu" aria-label="На главную" href="/">⌂</a>
         </div>
