@@ -17,6 +17,7 @@ type Profile = {
 export default function AccountPage() {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [isOwner, setIsOwner] = useState(false);
   const [lastName, setLastName] = useState("");
   const [marketing, setMarketing] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -33,6 +34,7 @@ export default function AccountPage() {
         router.replace("/login");
         return;
       }
+      setIsOwner(user.app_metadata?.role === "owner");
       const { data, error: profileError } = await supabase.from("profiles")
         .select("id, first_name, last_name, email, phone, marketing_consent")
         .eq("id", user.id)
@@ -76,13 +78,14 @@ export default function AccountPage() {
     <main className="account-shell">
       <header className="container header account-header">
         <Link className="brand" href="/">сахар<span>ОК</span></Link>
-        <nav className="nav"><Link href="/catalog">Каталог</Link><Link href="/">На главную</Link></nav>
+        <nav className="nav"><Link href="/catalog">Каталог</Link><Link href="/">На главную</Link>{isOwner && <Link href="/admin">Админ-панель</Link>}</nav>
         <button className="account-logout" onClick={signOut}>Выйти</button>
       </header>
       <section className="container account-content">
         <div className="eyebrow">Личный кабинет</div>
         <h1 className="display">Здравствуйте, {profile?.first_name ?? "гость"}.</h1>
         <p className="account-intro">Здесь можно управлять контактами и следить за своими заказами.</p>
+        {isOwner && <p className="admin-shortcut"><Link href="/admin">Открыть панель владельца →</Link></p>}
         <div className="account-grid">
           <section className="account-panel">
             <h2>Мои данные</h2>
