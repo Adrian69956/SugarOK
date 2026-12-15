@@ -124,14 +124,29 @@ export default function RegisterPage() {
       if (registerError) throw registerError;
       if (!data?.ok) throw new Error(data?.error ?? "Не удалось создать аккаунт.");
 
-      const credentials = mode === "email"
-        ? { email: email.trim().toLowerCase(), password }
-        : { phone: phone.trim(), password };
-      const { error: signInError } = await supabase.auth.signInWithPassword(credentials);
-      if (signInError) {
-        setMessage("Аккаунт создан. Теперь войдите, используя указанные данные.");
-        router.push("/login");
-        return;
+      if (mode === "phone") {
+        const { data: loginData, error: loginError } = await supabase.functions.invoke("login-phone", {
+          body: { phone: phone.trim(), password },
+        });
+        if (loginError || !loginData?.access_token || !loginData?.refresh_token) {
+          setMessage("Аккаунт создан. Теперь войдите по номеру телефона и паролю.");
+          router.push("/login");
+          return;
+        }
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: loginData.access_token,
+          refresh_token: loginData.refresh_token,
+        });
+        if (sessionError) throw sessionError;
+      } else {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: email.trim().toLowerCase(), password,
+        });
+        if (signInError) {
+          setMessage("Аккаунт создан. Теперь войдите, используя указанные данные.");
+          router.push("/login");
+          return;
+        }
       }
       router.push("/account");
     } catch (e) {
