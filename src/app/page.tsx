@@ -30,7 +30,7 @@ export default function Home() {
       <div className="topline">Авторские десерты ручной работы · Новосибирск</div>
 
       <header className="container header">
-        <a className="brand" href="#" aria-label="сахарОК — на главную">сахар<span>ОК</span></a>
+        <div className="header-brand-group"><a className="brand" href="/" aria-label="сахарОК — на главную">сахар<span>ОК</span></a><AccountLink /></div>
         <nav className="nav" aria-label="Основная навигация">
           <a href="/catalog">Каталог</a>
           <a href="#custom">На заказ</a>
@@ -38,7 +38,6 @@ export default function Home() {
           <a href="#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
-          <AccountLink />
           <a className="bag-link" href="/catalog" aria-label="Каталог">Каталог <span className="bag-count">0</span></a>
           <a className="mobile-menu" aria-label="Перейти к каталогу" href="#catalog">☰</a>
         </div>
