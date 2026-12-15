@@ -379,3 +379,5 @@ button { font: inherit; }
 .miniapp-bottom-bar>a.miniapp-cart-button { background:#3b2b23; color:#fffaf4; border-color:#3b2b23; }
 .miniapp-empty { grid-column:1/-1; padding:22px; color:#76695f; font-size:12px; line-height:1.8; background:#fffdf9; }
 @media(max-width:390px){.miniapp-product-image{height:155px}.miniapp-product-info h3{font-size:19px}.miniapp-product-info{padding:10px}}
+
+.miniapp-link-message { margin:12px 0 0; padding:10px 12px; background:#edf1e7; color:#536246; font-size:10px; line-height:1.6; }
