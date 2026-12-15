@@ -46,7 +46,7 @@ export default function AccountPage() {
         return;
       }
       setIsOwner(user.app_metadata?.role === "owner");
-      const [{ data, error: profileError }, { data: orderRows }, { data: notificationRows }] = await Promise.all([
+      const [{ data, error: profileError }, { data: orderRows }, { data: notificationRows }, { data: customRows }] = await Promise.all([
         supabase.from("profiles").select("id, first_name, last_name, email, phone, marketing_consent").eq("id", user.id).single(),
         supabase.from("orders").select("id,order_number,status,requested_date,fulfillment,total,created_at").order("created_at", { ascending:false }),
         supabase.from("user_notifications").select("id,title,body,created_at,read_at").order("created_at", { ascending:false }).limit(10),
