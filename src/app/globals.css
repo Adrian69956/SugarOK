@@ -31,6 +31,9 @@ button { font: inherit; }
 .display { font-family: var(--font-display), Georgia, serif; font-weight: 400; letter-spacing: -.035em; }
 .topline { background: #3b2b23; color: #f8f3ec; text-align: center; padding: 10px 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .header { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.header-brand-group { display: flex; align-items: center; gap: 22px; }
+.header-account-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border: 1px solid #cdbbaa; color: #654a39; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; transition: .2s ease; }
+.header-account-link:hover { background: #3b2b23; border-color: #3b2b23; color: #fffaf4; }
 .brand { font-family: var(--font-display), Georgia, serif; font-size: 39px; line-height: 1; letter-spacing: -.055em; font-weight: 600; }
 .brand span { color: #9a7055; }
 .nav { display: flex; align-items: center; gap: 36px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #62564d; }
@@ -101,6 +104,8 @@ button { font: inherit; }
   .topline { font-size: 8px; letter-spacing: .12em; }
   .header { height: 72px; }
   .brand { font-size: 34px; }
+  .header-brand-group { gap: 9px; }
+  .header-account-link { min-height: 32px; padding: 0 9px; font-size: 8px; letter-spacing: .04em; }
   .nav { display: none; }
   .header-actions { gap: 13px; font-size: 9px; }
   .mobile-menu { display: inline-flex; }
