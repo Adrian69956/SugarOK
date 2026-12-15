@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
+type CustomerOrder = { id:string; order_number:number; status:string; requested_date:string; fulfillment:string; total:number; created_at:string; };
 type Profile = {
   id: string;
   first_name: string;
@@ -20,6 +21,8 @@ export default function AccountPage() {
   const [isOwner, setIsOwner] = useState(false);
   const [lastName, setLastName] = useState("");
   const [marketing, setMarketing] = useState(false);
+  const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [notifications, setNotifications] = useState<{id:string;title:string;body:string;created_at:string;read_at:string|null}[]>([]);
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -35,10 +38,12 @@ export default function AccountPage() {
         return;
       }
       setIsOwner(user.app_metadata?.role === "owner");
-      const { data, error: profileError } = await supabase.from("profiles")
-        .select("id, first_name, last_name, email, phone, marketing_consent")
-        .eq("id", user.id)
-        .single();
+      const [{ data, error: profileError }, { data: orderRows }, { data: notificationRows }] = await Promise.all([
+        supabase.from("profiles").select("id, first_name, last_name, email, phone, marketing_consent").eq("id", user.id).single(),
+        supabase.from("orders").select("id,order_number,status,requested_date,fulfillment,total,created_at").order("created_at", { ascending:false }),
+        supabase.from("user_notifications").select("id,title,body,created_at,read_at").order("created_at", { ascending:false }).limit(10)
+      ]);
+      if (alive) { setOrders((orderRows || []) as CustomerOrder[]); setNotifications(notificationRows || []); }
       if (!alive) return;
       if (profileError || !data) {
         setError("Не удалось загрузить профиль.");
@@ -100,13 +105,9 @@ export default function AccountPage() {
           </section>
           <section className="account-panel">
             <h2>История заказов</h2>
-            <div className="account-empty">
-              <span className="account-empty-mark">✳</span>
-              <strong>Пока нет заказов</strong>
-              <p>Когда вы оформите первый заказ, его статус и детали появятся здесь.</p>
-              <Link className="button button-outline" href="/catalog">Перейти в каталог</Link>
-            </div>
+            {orders.length === 0 ? <div className="account-empty"><span className="account-empty-mark">✳</span><strong>Пока нет заказов</strong><p>Когда вы оформите первый заказ, его статус и детали появятся здесь.</p><Link className="button button-outline" href="/catalog">Перейти в каталог</Link></div> : orders.map(order => <Link className="customer-order-row" href={"/orders/"+order.id} key={order.id}><div><strong>Заказ №{order.order_number}</strong><small>{new Date(order.requested_date+"T12:00:00").toLocaleDateString("ru-RU")} · {order.fulfillment==="pickup"?"Самовывоз":"Доставка"}</small></div><span>{({pending:"Ожидает согласования",confirmed:"Подтверждён",in_production:"В производстве",ready:"Готов",completed:"Завершён",cancelled:"Отменён"} as Record<string,string>)[order.status]||order.status}</span><b>{new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(Number(order.total))}</b></Link>)}
           </section>
+          <section className="account-panel"><h2>Уведомления</h2>{notifications.length===0?<p className="account-muted">Пока уведомлений нет.</p>:notifications.map(n=><div className="customer-notification" key={n.id}><strong>{n.title}</strong><p>{n.body}</p><small>{new Date(n.created_at).toLocaleString("ru-RU")}</small></div>)}</section>
           <section className="account-panel">
             <h2>Адреса доставки</h2>
             <p className="account-muted">Адрес можно будет сохранить при оформлении первого заказа.</p>
