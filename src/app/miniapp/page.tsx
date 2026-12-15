@@ -107,7 +107,7 @@ export default function TelegramMiniAppPage() {
       </section>
       <footer className="miniapp-footer"><Link href="/catalog">Полная версия сайта</Link><span>Новосибирск · сахарОК</span></footer>
       <div className="miniapp-bottom-bar">
-        <Link href={signedIn ? "/account" : "/login"}>{signedIn ? "Мой кабинет" : "Войти / регистрация"}</Link>
+        <Link href={signedIn ? "/account" : "/login?next=/miniapp"}>{signedIn ? "Мой кабинет" : "Войти / регистрация"}</Link>
         <Link className="miniapp-cart-button" href="/checkout">Корзина · {cartCount}</Link>
       </div>
     </main>
