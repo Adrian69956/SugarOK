@@ -47,7 +47,7 @@ export default function TelegramMiniAppPage() {
     Promise.all([
       db.from("products").select("id,name,description,category,base_price,image_url,lead_time_days,is_custom_order").eq("is_active", true).order("sort_order"),
       db.auth.getUser()
-    ]).then(([productResult, authResult]) => {
+    ]).then(async ([productResult, authResult]) => {
       setProducts((productResult.data || []) as Product[]);
       setSignedIn(Boolean(authResult.data.user));
       if (authResult.data.user && app?.initData) {
