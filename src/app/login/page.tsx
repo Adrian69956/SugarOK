@@ -35,7 +35,8 @@ export default function LoginPage() {
         });
         if (sessionError) throw sessionError;
       }
-      router.push("/account");
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
     } catch {
       setError("Не удалось войти. Проверьте email или телефон и пароль.");
     } finally {
