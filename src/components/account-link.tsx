@@ -16,5 +16,5 @@ export default function AccountLink() {
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  return <Link href={signedIn ? "/account" : "/login"}>{signedIn ? "Мой аккаунт" : "Войти"}</Link>;
+  return <Link className="header-account-link" href={signedIn ? "/account" : "/login"}>{signedIn ? "Мой аккаунт" : "Войти"}</Link>;
 }
