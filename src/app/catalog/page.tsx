@@ -37,7 +37,7 @@ export default function CatalogPage() {
           <a href="/#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
-          <a href="/#contacts">Связаться</a>
+          <a href="/checkout">Корзина / оформить</a><a href="/#contacts">Связаться</a>
           <a className="mobile-menu" aria-label="На главную" href="/">⌂</a>
         </div>
       </header>
