@@ -327,3 +327,12 @@ button { font: inherit; }
 .contact-change { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
 .contact-change h3 { margin:0 0 10px; font:22px var(--font-display),Georgia,serif; font-weight:500; }
 .contact-change .button { margin-top:4px; }
+
+.custom-order-form { max-width:850px; display:grid; gap:16px; }
+.custom-order-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; }
+.custom-order-form textarea,.custom-order-form input:not([type="file"]),.custom-order-form select,.custom-request-editor textarea,.custom-request-editor input,.custom-request-editor select { width:100%; border:1px solid #ded4c9; background:#fffefa; color:var(--ink); padding:12px; font:12px var(--font-sans); }
+.custom-order-form input[type="file"] { font:11px var(--font-sans); color:var(--muted); }
+.custom-request-card { margin-bottom:18px; }
+.custom-request-editor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; padding-top:18px; border-top:1px solid var(--line); }
+.custom-request-editor label:nth-child(3),.custom-request-editor button { grid-column:1/-1; }
+@media(max-width:650px){.custom-order-fields,.custom-request-editor{grid-template-columns:1fr}.custom-request-editor label:nth-child(3),.custom-request-editor button{grid-column:auto}}
