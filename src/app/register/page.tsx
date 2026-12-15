@@ -101,7 +101,7 @@ export default function RegisterPage() {
 
   async function startPhoneCheck() {
     setError("");
-    if (!/^\\+79\\d{9}$/.test(phoneE164(phone))) {
+    if (!/^\+79\d{9}$/.test(phoneE164(phone))) {
       setError("Введите мобильный номер полностью: +7 и 10 цифр, начиная с 9.");
       return;
     }
@@ -200,7 +200,7 @@ export default function RegisterPage() {
           ) : (
             <>
               <label>Номер телефона<input type="tel" value={phone} onChange={(e) => { setPhone(formatPhoneInput(e.target.value)); setPhoneVerified(false); setChallengeId(""); setCallTo(""); }} autoComplete="tel" required inputMode="tel" placeholder="+7 (9__) ___-__-__" /></label>
-              <button className="button button-outline auth-wide" type="button" onClick={startPhoneCheck} disabled={busy || phoneVerified || !/^\\+79\\d{9}$/.test(phoneE164(phone))}>
+              <button className="button button-outline auth-wide" type="button" onClick={startPhoneCheck} disabled={busy || phoneVerified || !/^\+79\d{9}$/.test(phoneE164(phone))}>
                 {busy ? "Подождите…" : phoneVerified ? "Номер подтверждён" : "Получить номер для звонка"}
               </button>
               {callTo && (
