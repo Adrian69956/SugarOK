@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import AccountLink from "@/components/account-link";
+import { addCartLine } from "@/lib/cart";
 
 type Product = { id:string; name:string; description:string; category:string; base_price:number; image_url:string|null; lead_time_days:number; is_custom_order:boolean; };
 
@@ -81,6 +82,7 @@ export default function CatalogPage() {
                   <span>{Number(product.base_price) > 0 ? `от ${new Intl.NumberFormat("ru-RU").format(Number(product.base_price))} ₽` : "Цена по запросу"}</span>
                 </div>
                 <p>{product.description || `Минимальный срок изготовления — ${product.lead_time_days} дн. Стоимость и время получения согласуем.`}</p>
+                <button className="button button-outline catalog-add" type="button" onClick={() => { addCartLine({ product_id: product.id, name: product.name, base_price: Number(product.base_price), quantity: 1, image_url: product.image_url, addon_ids: [] }); window.alert("Добавлено в заказ"); }}>Добавить в заказ</button>
               </div>
             </article>
           ))}
