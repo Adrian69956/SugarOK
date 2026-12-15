@@ -37,6 +37,7 @@ export default function TelegramMiniAppPage() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [signedIn, setSignedIn] = useState(false);
   const [filter, setFilter] = useState("Все");
+  const [linkMessage, setLinkMessage] = useState("");
 
   useEffect(() => {
     const app = window.Telegram?.WebApp;
@@ -49,6 +50,10 @@ export default function TelegramMiniAppPage() {
     ]).then(([productResult, authResult]) => {
       setProducts((productResult.data || []) as Product[]);
       setSignedIn(Boolean(authResult.data.user));
+      if (authResult.data.user && app?.initData) {
+        const { error } = await db.functions.invoke("telegram-link", { body: { initData: app.initData } });
+        setLinkMessage(error ? "Не удалось связать Telegram с аккаунтом. Можно продолжить оформление." : "Telegram подключён к вашему аккаунту.");
+      }
       setLoaded(true);
     });
     const syncCart = () => setCart(readCart());
@@ -66,8 +71,9 @@ export default function TelegramMiniAppPage() {
     <main className="miniapp-shell">
       <header className="miniapp-header">
         <div><Link href="/miniapp" className="miniapp-brand">сахар<span>ОК</span></Link><p>Авторская кондитерская · Новосибирск</p></div>
-        <Link href={signedIn ? "/account" : "/login"} className="miniapp-account">{signedIn ? "Кабинет" : "Войти"}</Link>
+        <Link href={signedIn ? "/account" : "/login?next=/miniapp"} className="miniapp-account">{signedIn ? "Кабинет" : "Войти"}</Link>
       </header>
+      {linkMessage && <p className="miniapp-link-message">{linkMessage}</p>}
       <section className="miniapp-hero">
         <span className="miniapp-eyebrow">Сделано с любовью</span>
         <h1>Сладкие моменты<br /><em>начинаются здесь.</em></h1>
