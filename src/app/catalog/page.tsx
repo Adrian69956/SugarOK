@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AccountLink from "@/components/account-link";
 
 const products = [
   {
@@ -47,6 +48,7 @@ export default function CatalogPage() {
           <a href="/#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
+          <AccountLink />
           <a href="/#contacts">Связаться</a>
           <a className="mobile-menu" aria-label="На главную" href="/">⌂</a>
         </div>
