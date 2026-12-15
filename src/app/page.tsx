@@ -95,7 +95,7 @@ export default function Home() {
           <div className="eyebrow">Для вашего особенного дня</div>
           <h2 className="display">Торт, который<br /><em>расскажет вашу</em><br />историю.</h2>
           <p>Мечтаете о торте, которого ещё никто не видел? Обсудим идею, подберём вкус и создадим десерт, который станет частью вашего праздника.</p>
-          <a className="button button-dark" href="#contacts">Обсудить мой торт</a>
+          <a className="button button-dark" href="/custom-order">Обсудить мой торт</a>
         </div>
       </section>
 
