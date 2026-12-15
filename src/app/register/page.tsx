@@ -12,7 +12,7 @@ export default function RegisterPage() {
   const [mode, setMode] = useState<Mode>("email");
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("+7");
+  const [phone, setPhone] = useState("+7 (");
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -68,12 +68,18 @@ export default function RegisterPage() {
     };
   }, [challengeId, phoneVerified, secondsLeft > 0]);
 
+  function phoneE164(value: string) {
+    let digits = value.replace(/\D/g, "");
+    if (digits.startsWith("7") || digits.startsWith("8")) digits = digits.slice(1);
+    return "+7" + digits.slice(0, 10);
+  }
+
   function formatPhoneInput(value: string) {
-    let digits = value.replace(/\\D/g, "");
+    let digits = value.replace(/\D/g, "");
     if (digits.startsWith("7") || digits.startsWith("8")) digits = digits.slice(1);
     digits = digits.slice(0, 10);
-    let formatted = "+7";
-    if (digits.length > 0) formatted += " (" + digits.slice(0, 3);
+    if (!digits) return "+7 (";
+    let formatted = "+7 (" + digits.slice(0, 3);
     if (digits.length >= 3) formatted += ")";
     if (digits.length > 3) formatted += " " + digits.slice(3, 6);
     if (digits.length > 6) formatted += "-" + digits.slice(6, 8);
@@ -100,7 +106,7 @@ export default function RegisterPage() {
     try {
       const supabase = getSupabaseBrowserClient();
       const { data, error: invokeError } = await supabase.functions.invoke("flashcall-start", {
-        body: { phone: phone.replace(/\\D/g, "").replace(/^8/, "7").startsWith("7") ? "+" + phone.replace(/\\D/g, "").replace(/^8/, "7") : "+7" + phone.replace(/\\D/g, "") },
+        body: { phone: phoneE164(phone) },
       });
       if (invokeError) throw invokeError;
       if (!data?.challengeId || !data?.callTo) throw new Error(data?.error ?? "Не удалось получить номер для звонка.");
@@ -131,7 +137,7 @@ export default function RegisterPage() {
       const supabase = getSupabaseBrowserClient();
       const body = mode === "email"
         ? { mode, firstName, email: email.trim().toLowerCase(), password, termsAccepted, marketingConsent }
-        : { mode, firstName, phone: "+" + phone.replace(/\\D/g, "").replace(/^8/, "7").replace(/^7/, ""), password, termsAccepted, marketingConsent, challengeId };
+        : { mode, firstName, phone: phoneE164(phone), password, termsAccepted, marketingConsent, challengeId };
 
       const { data, error: registerError } = await supabase.functions.invoke("register-account", { body });
       if (registerError) throw registerError;
@@ -139,7 +145,7 @@ export default function RegisterPage() {
 
       if (mode === "phone") {
         const { data: loginData, error: loginError } = await supabase.functions.invoke("login-phone", {
-          body: { phone: phone.trim(), password },
+          body: { phone: phoneE164(phone), password },
         });
         if (loginError || !loginData?.access_token || !loginData?.refresh_token) {
           setMessage("Аккаунт создан. Теперь войдите по номеру телефона и паролю.");
