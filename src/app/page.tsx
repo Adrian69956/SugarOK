@@ -1,3 +1,5 @@
+import AccountLink from "@/components/account-link";
+
 const products = [
   {
     name: "Медовик",
@@ -36,7 +38,7 @@ export default function Home() {
           <a href="#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
-          <a href="/login">Войти</a>
+          <AccountLink />
           <a className="bag-link" href="/catalog" aria-label="Каталог">Каталог <span className="bag-count">0</span></a>
           <a className="mobile-menu" aria-label="Перейти к каталогу" href="#catalog">☰</a>
         </div>
