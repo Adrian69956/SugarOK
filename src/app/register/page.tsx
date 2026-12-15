@@ -153,7 +153,8 @@ export default function RegisterPage() {
         });
         if (loginError || !loginData?.access_token || !loginData?.refresh_token) {
           setMessage("Аккаунт создан. Теперь войдите по номеру телефона и паролю.");
-          router.push("/login");
+          const next = new URLSearchParams(window.location.search).get("next");
+          router.push("/login" + (next ? "?next=" + encodeURIComponent(next) : ""));
           return;
         }
         const { error: sessionError } = await supabase.auth.setSession({
@@ -171,7 +172,8 @@ export default function RegisterPage() {
           return;
         }
       }
-      router.push("/account");
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Не удалось создать аккаунт.");
     } finally {
