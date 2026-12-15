@@ -19,11 +19,22 @@ export default function LoginPage() {
     try {
       const supabase = getSupabaseBrowserClient();
       const value = identity.trim();
-      const credentials = value.includes("@")
-        ? { email: value.toLowerCase(), password }
-        : { phone: value, password };
-      const { error: signInError } = await supabase.auth.signInWithPassword(credentials);
-      if (signInError) throw signInError;
+      if (value.includes("@")) {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: value.toLowerCase(), password,
+        });
+        if (signInError) throw signInError;
+      } else {
+        const { data, error: invokeError } = await supabase.functions.invoke("login-phone", {
+          body: { phone: value, password },
+        });
+        if (invokeError || !data?.access_token || !data?.refresh_token) throw new Error("Неверный номер или пароль.");
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+        });
+        if (sessionError) throw sessionError;
+      }
       router.push("/account");
     } catch {
       setError("Не удалось войти. Проверьте email или телефон и пароль.");
