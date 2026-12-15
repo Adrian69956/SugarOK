@@ -58,7 +58,7 @@ export default function LoginPage() {
           {error && <p className="auth-error" role="alert">{error}</p>}
           <button className="button button-dark auth-wide" type="submit" disabled={busy}>{busy ? "Входим…" : "Войти"}</button>
         </form>
-        <div className="auth-links"><Link href="/forgot-password">Забыли пароль?</Link><Link href="/register">Создать аккаунт</Link></div>
+        <div className="auth-links"><Link href="/forgot-password">Забыли пароль?</Link><Link href={"/register?next=" + encodeURIComponent(new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("next") || "/account")}>Создать аккаунт</Link></div>
         <Link className="auth-back" href="/">← Вернуться на главную</Link>
       </section>
     </main>
