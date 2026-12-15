@@ -35,7 +35,7 @@ export default function CatalogPage() {
         <div className="header-brand-group"><a className="brand" href="/" aria-label="сахарОК — на главную">сахар<span>ОК</span></a><AccountLink /></div>
         <nav className="nav" aria-label="Основная навигация">
           <a href="/catalog" aria-current="page">Каталог</a>
-          <a href="/#custom">На заказ</a>
+          <a href="/custom-order">На заказ</a>
           <a href="/#about">О нас</a>
           <a href="/#contacts">Контакты</a>
         </nav>
