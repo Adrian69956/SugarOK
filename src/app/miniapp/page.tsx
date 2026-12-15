@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -65,7 +64,6 @@ export default function TelegramMiniAppPage() {
 
   return (
     <main className="miniapp-shell">
-      <Script src="https://telegram.org/js/telegram-web-app.js?65" strategy="beforeInteractive" />
       <header className="miniapp-header">
         <div><Link href="/miniapp" className="miniapp-brand">сахар<span>ОК</span></Link><p>Авторская кондитерская · Новосибирск</p></div>
         <Link href={signedIn ? "/account" : "/login"} className="miniapp-account">{signedIn ? "Кабинет" : "Войти"}</Link>
