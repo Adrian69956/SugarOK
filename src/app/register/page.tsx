@@ -68,6 +68,19 @@ export default function RegisterPage() {
     };
   }, [challengeId, phoneVerified, secondsLeft > 0]);
 
+  function formatPhoneInput(value: string) {
+    let digits = value.replace(/\\D/g, "");
+    if (digits.startsWith("7") || digits.startsWith("8")) digits = digits.slice(1);
+    digits = digits.slice(0, 10);
+    let formatted = "+7";
+    if (digits.length > 0) formatted += " (" + digits.slice(0, 3);
+    if (digits.length >= 3) formatted += ")";
+    if (digits.length > 3) formatted += " " + digits.slice(3, 6);
+    if (digits.length > 6) formatted += "-" + digits.slice(6, 8);
+    if (digits.length > 8) formatted += "-" + digits.slice(8, 10);
+    return formatted;
+  }
+
   function switchMode(next: Mode) {
     setMode(next);
     setError("");
@@ -87,7 +100,7 @@ export default function RegisterPage() {
     try {
       const supabase = getSupabaseBrowserClient();
       const { data, error: invokeError } = await supabase.functions.invoke("flashcall-start", {
-        body: { phone: phone.trim() },
+        body: { phone: phone.replace(/\\D/g, "").replace(/^8/, "7").startsWith("7") ? "+" + phone.replace(/\\D/g, "").replace(/^8/, "7") : "+7" + phone.replace(/\\D/g, "") },
       });
       if (invokeError) throw invokeError;
       if (!data?.challengeId || !data?.callTo) throw new Error(data?.error ?? "Не удалось получить номер для звонка.");
@@ -118,7 +131,7 @@ export default function RegisterPage() {
       const supabase = getSupabaseBrowserClient();
       const body = mode === "email"
         ? { mode, firstName, email: email.trim().toLowerCase(), password, termsAccepted, marketingConsent }
-        : { mode, firstName, phone: phone.trim(), password, termsAccepted, marketingConsent, challengeId };
+        : { mode, firstName, phone: "+" + phone.replace(/\\D/g, "").replace(/^8/, "7").replace(/^7/, ""), password, termsAccepted, marketingConsent, challengeId };
 
       const { data, error: registerError } = await supabase.functions.invoke("register-account", { body });
       if (registerError) throw registerError;
@@ -176,7 +189,7 @@ export default function RegisterPage() {
             <label>Электронная почта<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required placeholder="name@example.com" /></label>
           ) : (
             <>
-              <label>Номер телефона<input type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneVerified(false); setChallengeId(""); setCallTo(""); }} autoComplete="tel" required placeholder="+79991234567" /></label>
+              <label>Номер телефона<input type="tel" value={phone} onChange={(e) => { setPhone(formatPhoneInput(e.target.value)); setPhoneVerified(false); setChallengeId(""); setCallTo(""); }} autoComplete="tel" required inputMode="tel" placeholder="+7 (9__) ___-__-__" /></label>
               <button className="button button-outline auth-wide" type="button" onClick={startPhoneCheck} disabled={busy || phoneVerified}>
                 {busy ? "Подождите…" : phoneVerified ? "Номер подтверждён" : "Получить номер для звонка"}
               </button>
