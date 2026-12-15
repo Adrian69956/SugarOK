@@ -23,6 +23,12 @@ export default function AccountPage() {
   const [marketing, setMarketing] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [notifications, setNotifications] = useState<{id:string;title:string;body:string;created_at:string;read_at:string|null}[]>([]);
+  const [newPhone,setNewPhone]=useState("");
+  const [newEmail,setNewEmail]=useState("");
+  const [challengeId,setChallengeId]=useState("");
+  const [callTo,setCallTo]=useState("");
+  const [contactBusy,setContactBusy]=useState(false);
+  const [contactMessage,setContactMessage]=useState("");
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -49,6 +55,7 @@ export default function AccountPage() {
         setError("Не удалось загрузить профиль.");
       } else {
         setProfile(data as Profile);
+        setNewEmail(data.email ?? "");
         setLastName(data.last_name ?? "");
         setMarketing(Boolean(data.marketing_consent));
       }
@@ -70,6 +77,34 @@ export default function AccountPage() {
       setMessage("Изменения сохранены.");
     }
     setSaving(false);
+  }
+
+
+  async function startPhoneChange() {
+    setContactBusy(true); setError(""); setContactMessage("");
+    const phone = newPhone.trim();
+    if (!/^\\+7\\d{10}$/.test(phone)) { setError("Введите номер в формате +79991234567."); setContactBusy(false); return; }
+    const {data,error:callError}=await getSupabaseBrowserClient().functions.invoke("flashcall-start",{body:{phone}});
+    if(callError||!data?.challengeId){setError(data?.error||"Не удалось начать проверку FlashCall.");setContactBusy(false);return;}
+    setChallengeId(data.challengeId);setCallTo(data.callTo||"");setContactMessage("Позвоните на указанный номер, затем нажмите «Проверить звонок».");setContactBusy(false);
+  }
+  async function verifyPhoneChange() {
+    setContactBusy(true);setError("");setContactMessage("");
+    const db=getSupabaseBrowserClient();
+    const {data:status,error:statusError}=await db.functions.invoke("flashcall-status",{body:{challengeId}});
+    if(statusError||status?.status!=="CONFIRMED"){setError(status?.error||"Звонок пока не подтверждён.");setContactBusy(false);return;}
+    const {data,error:changeError}=await db.functions.invoke("change-phone",{body:{phone:newPhone.trim(),challengeId}});
+    if(changeError||!data?.ok){setError(data?.error||"Не удалось изменить телефон.");setContactBusy(false);return;}
+    if(profile)setProfile({...profile,phone:newPhone.trim()});
+    setNewPhone("");setChallengeId("");setCallTo("");setContactMessage("Телефон успешно подтверждён и изменён.");setContactBusy(false);
+  }
+  async function changeEmail() {
+    setContactBusy(true);setError("");setContactMessage("");
+    const value=newEmail.trim().toLowerCase();
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)){setError("Введите корректный email.");setContactBusy(false);return;}
+    const {error:emailError}=await getSupabaseBrowserClient().auth.updateUser({email:value});
+    if(emailError)setError(emailError.message);else setContactMessage("Отправили письмо для подтверждения нового email. Адрес изменится после перехода по ссылке.");
+    setContactBusy(false);
   }
 
   async function signOut() {
@@ -98,6 +133,16 @@ export default function AccountPage() {
             <div className="account-readonly"><span>Email</span><strong>{profile?.email ?? "Не указан"}</strong></div>
             <div className="account-readonly"><span>Телефон</span><strong>{profile?.phone ?? "Не указан"}</strong></div>
             <label className="account-label">Фамилия (необязательно)<input value={lastName} onChange={(e) => setLastName(e.target.value)} maxLength={100} placeholder="Добавить фамилию" /></label>
+            <div className="contact-change"><h3>Изменить email</h3>
+              <label className="account-label">Новый email<input type="email" value={newEmail} onChange={e=>setNewEmail(e.target.value)} placeholder="name@example.com"/></label>
+              <button className="button button-outline" type="button" disabled={contactBusy} onClick={changeEmail}>Отправить письмо подтверждения</button>
+            </div>
+            <div className="contact-change"><h3>Изменить телефон</h3>
+              <label className="account-label">Новый номер<input value={newPhone} onChange={e=>setNewPhone(e.target.value)} placeholder="+7 999 123-45-67"/></label>
+              <button className="button button-outline" type="button" disabled={contactBusy} onClick={startPhoneChange}>Получить номер для звонка</button>
+              {callTo&&<div className="call-panel"><span className="call-caption">Позвоните с нового номера на</span><strong className="call-number">{callTo}</strong><button className="button button-dark" type="button" disabled={contactBusy} onClick={verifyPhoneChange}>Проверить звонок и сохранить</button></div>}
+            </div>
+            {contactMessage&&<p className="auth-message">{contactMessage}</p>}
             <label className="auth-check"><input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} /><span>Получать новости и предложения сахарОК.</span></label>
             {error && <p className="auth-error">{error}</p>}
             {message && <p className="auth-message">{message}</p>}
