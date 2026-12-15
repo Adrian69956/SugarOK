@@ -6,6 +6,7 @@ import AccountLink from "@/components/account-link";
 import { addCartLine } from "@/lib/cart";
 
 type Product = { id:string; name:string; description:string; category:string; base_price:number; image_url:string|null; lead_time_days:number; is_custom_order:boolean; };
+type Addon = { id:string; product_id:string; name:string; description:string|null; price:number };
 
 
 const filters = ["Все", "Торты", "Десерты"];
@@ -13,11 +14,13 @@ const filters = ["Все", "Торты", "Десерты"];
 export default function CatalogPage() {
   const [activeFilter, setActiveFilter] = useState("Все");
   const [products, setProducts] = useState<Product[]>([]);
+  const [addons, setAddons] = useState<Addon[]>([]);
+  const [selectedAddons, setSelectedAddons] = useState<Record<string,string[]>>({});
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let alive = true;
-    getSupabaseBrowserClient().from("products").select("id,name,description,category,base_price,image_url,lead_time_days,is_custom_order").eq("is_active", true).order("sort_order")
-      .then(({ data }) => { if (alive) { setProducts((data || []) as Product[]); setLoaded(true); } });
+    const db = getSupabaseBrowserClient();
+    Promise.all([db.from("products").select("id,name,description,category,base_price,image_url,lead_time_days,is_custom_order").eq("is_active", true).order("sort_order"),db.from("product_addons").select("id,product_id,name,description,price").eq("is_active", true).order("sort_order")]).then(([p,a]) => { if (alive) { setProducts((p.data || []) as Product[]); setAddons((a.data || []) as Addon[]); setLoaded(true); } });
     return () => { alive = false; };
   }, []);
   const visibleProducts = useMemo(
@@ -82,7 +85,8 @@ export default function CatalogPage() {
                   <span>{Number(product.base_price) > 0 ? `от ${new Intl.NumberFormat("ru-RU").format(Number(product.base_price))} ₽` : "Цена по запросу"}</span>
                 </div>
                 <p>{product.description || `Минимальный срок изготовления — ${product.lead_time_days} дн. Стоимость и время получения согласуем.`}</p>
-                <button className="button button-outline catalog-add" type="button" onClick={() => { addCartLine({ product_id: product.id, name: product.name, base_price: Number(product.base_price), quantity: 1, image_url: product.image_url, addon_ids: [] }); window.alert("Добавлено в заказ"); }}>Добавить в заказ</button>
+                {addons.filter(a => a.product_id === product.id).length > 0 && <div className="catalog-addon-list">{addons.filter(a => a.product_id === product.id).map(a => <label key={a.id}><input type="checkbox" checked={(selectedAddons[product.id] || []).includes(a.id)} onChange={e => setSelectedAddons(prev => ({...prev,[product.id]:e.target.checked ? [...(prev[product.id] || []),a.id] : (prev[product.id] || []).filter(id => id !== a.id)}))}/><span>{a.name} <b>+{new Intl.NumberFormat("ru-RU").format(Number(a.price))} ₽</b></span></label>)}</div>}
+                <button className="button button-outline catalog-add" type="button" onClick={() => { addCartLine({ product_id: product.id, name: product.name, base_price: Number(product.base_price), quantity: 1, image_url: product.image_url, addon_ids: selectedAddons[product.id] || [], addons: addons.filter(a => (selectedAddons[product.id] || []).includes(a.id)).map(a => ({id:a.id,name:a.name,price:Number(a.price)})) }); window.alert("Добавлено в заказ"); }}>Добавить в заказ</button>
               </div>
             </article>
           ))}
