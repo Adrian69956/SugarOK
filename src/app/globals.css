@@ -317,3 +317,9 @@ button { font: inherit; }
 .catalog-image-placeholder { display:grid; place-items:center; height:100%; color:#9a7055; font:italic 30px var(--font-display),Georgia,serif; }
 @media(max-width:800px){.checkout-layout,.order-detail-grid{grid-template-columns:1fr;}}
 @media(max-width:600px){.customer-order-row{align-items:flex-start;flex-wrap:wrap}.customer-order-row b{margin-left:auto}}
+
+.catalog-addon-list { display:grid; gap:8px; margin-top:13px; padding:12px; background:#f4eee7; }
+.catalog-addon-list label { display:flex; align-items:flex-start; gap:8px; color:#66584e; font-size:10px; line-height:1.6; cursor:pointer; }
+.catalog-addon-list input { margin-top:3px; accent-color:#76513d; }
+.catalog-addon-list span { display:flex; justify-content:space-between; gap:10px; width:100%; }
+.catalog-addon-list b { white-space:nowrap; font-weight:600; }
