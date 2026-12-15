@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type CustomerOrder = { id:string; order_number:number; status:string; requested_date:string; fulfillment:string; total:number; created_at:string; };
+type CustomRequest = { id:string; event_date:string; status:string; desired_weight:number|null; portions:number|null; estimated_price:number|null; created_at:string };
 type Profile = {
   id: string;
   first_name: string;
@@ -22,6 +23,7 @@ export default function AccountPage() {
   const [lastName, setLastName] = useState("");
   const [marketing, setMarketing] = useState(false);
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [customRequests,setCustomRequests]=useState<CustomRequest[]>([]);
   const [notifications, setNotifications] = useState<{id:string;title:string;body:string;created_at:string;read_at:string|null}[]>([]);
   const [newPhone,setNewPhone]=useState("");
   const [newEmail,setNewEmail]=useState("");
@@ -47,9 +49,10 @@ export default function AccountPage() {
       const [{ data, error: profileError }, { data: orderRows }, { data: notificationRows }] = await Promise.all([
         supabase.from("profiles").select("id, first_name, last_name, email, phone, marketing_consent").eq("id", user.id).single(),
         supabase.from("orders").select("id,order_number,status,requested_date,fulfillment,total,created_at").order("created_at", { ascending:false }),
-        supabase.from("user_notifications").select("id,title,body,created_at,read_at").order("created_at", { ascending:false }).limit(10)
+        supabase.from("user_notifications").select("id,title,body,created_at,read_at").order("created_at", { ascending:false }).limit(10),
+        supabase.from("custom_order_requests").select("id,event_date,status,desired_weight,portions,estimated_price,created_at").order("created_at",{ascending:false})
       ]);
-      if (alive) { setOrders((orderRows || []) as CustomerOrder[]); setNotifications(notificationRows || []); }
+      if (alive) { setOrders((orderRows || []) as CustomerOrder[]); setNotifications(notificationRows || []); setCustomRequests((customRows||[]) as CustomRequest[]); }
       if (!alive) return;
       if (profileError || !data) {
         setError("Не удалось загрузить профиль.");
@@ -152,6 +155,7 @@ export default function AccountPage() {
             <h2>История заказов</h2>
             {orders.length === 0 ? <div className="account-empty"><span className="account-empty-mark">✳</span><strong>Пока нет заказов</strong><p>Когда вы оформите первый заказ, его статус и детали появятся здесь.</p><Link className="button button-outline" href="/catalog">Перейти в каталог</Link></div> : orders.map(order => <Link className="customer-order-row" href={"/order?id="+order.id} key={order.id}><div><strong>Заказ №{order.order_number}</strong><small>{new Date(order.requested_date+"T12:00:00").toLocaleDateString("ru-RU")} · {order.fulfillment==="pickup"?"Самовывоз":"Доставка"}</small></div><span>{({pending:"Ожидает согласования",confirmed:"Подтверждён",in_production:"В производстве",ready:"Готов",completed:"Завершён",cancelled:"Отменён"} as Record<string,string>)[order.status]||order.status}</span><b>{new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(Number(order.total))}</b></Link>)}
           </section>
+          <section className="account-panel"><h2>Индивидуальные заказы</h2>{customRequests.length===0?<div className="account-empty"><strong>Пока нет индивидуальных запросов</strong><p>Можно отправить идею торта или десерта на заказ.</p><Link className="button button-outline" href="/custom-order">Создать запрос</Link></div>:customRequests.map(r=><div className="customer-order-row" key={r.id}><div><strong>Запрос №{r.id.slice(0,8)}</strong><small>Мероприятие: {new Date(r.event_date+"T12:00:00").toLocaleDateString("ru-RU")}{r.desired_weight?" · "+r.desired_weight+" кг":""}{r.portions?" · "+r.portions+" порций":""}</small></div><span>{({pending:"На рассмотрении",reviewing:"Рассматриваем",quoted:"Цена предложена",confirmed:"Согласован",declined:"Отклонён",completed:"Завершён"} as Record<string,string>)[r.status]||r.status}</span>{r.estimated_price!=null&&<b>{new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(Number(r.estimated_price))}</b>}</div>)}<Link className="text-link" href="/custom-order">Новый индивидуальный запрос</Link></section>
           <section className="account-panel"><h2>Уведомления</h2>{notifications.length===0?<p className="account-muted">Пока уведомлений нет.</p>:notifications.map(n=><div className="customer-notification" key={n.id}><strong>{n.title}</strong><p>{n.body}</p><small>{new Date(n.created_at).toLocaleString("ru-RU")}</small></div>)}</section>
           <section className="account-panel">
             <h2>Адреса доставки</h2>
