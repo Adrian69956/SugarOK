@@ -12,7 +12,7 @@ export default function RegisterPage() {
   const [mode, setMode] = useState<Mode>("email");
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("+7 (");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -78,7 +78,7 @@ export default function RegisterPage() {
     let digits = value.replace(/\D/g, "");
     if (digits.startsWith("7") || digits.startsWith("8")) digits = digits.slice(1);
     digits = digits.slice(0, 10);
-    if (!digits) return "+7 (";
+    if (!digits) return "";
     let formatted = "+7 (" + digits.slice(0, 3);
     if (digits.length >= 3) formatted += ")";
     if (digits.length > 3) formatted += " " + digits.slice(3, 6);
@@ -101,6 +101,10 @@ export default function RegisterPage() {
 
   async function startPhoneCheck() {
     setError("");
+    if (!/^\\+79\\d{9}$/.test(phoneE164(phone))) {
+      setError("Введите мобильный номер полностью: +7 и 10 цифр, начиная с 9.");
+      return;
+    }
     setMessage("");
     setBusy(true);
     try {
@@ -196,7 +200,7 @@ export default function RegisterPage() {
           ) : (
             <>
               <label>Номер телефона<input type="tel" value={phone} onChange={(e) => { setPhone(formatPhoneInput(e.target.value)); setPhoneVerified(false); setChallengeId(""); setCallTo(""); }} autoComplete="tel" required inputMode="tel" placeholder="+7 (9__) ___-__-__" /></label>
-              <button className="button button-outline auth-wide" type="button" onClick={startPhoneCheck} disabled={busy || phoneVerified}>
+              <button className="button button-outline auth-wide" type="button" onClick={startPhoneCheck} disabled={busy || phoneVerified || !/^\\+79\\d{9}$/.test(phoneE164(phone))}>
                 {busy ? "Подождите…" : phoneVerified ? "Номер подтверждён" : "Получить номер для звонка"}
               </button>
               {callTo && (
