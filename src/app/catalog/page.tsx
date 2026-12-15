@@ -1,39 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import AccountLink from "@/components/account-link";
 
-const products = [
-  {
-    name: "Медовик",
-    detail: "Нежные медовые коржи и сметанный крем. Состав, размер и оформление согласуем перед заказом.",
-    category: "Торты",
-    tag: "Классика",
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
-  },
-  {
-    name: "Ягодный тарт",
-    detail: "Песочная основа и ягодное оформление. Доступность сезонных ягод уточняется.",
-    category: "Десерты",
-    tag: "Сезонное",
-    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85"
-  },
-  {
-    name: "Шоколадный торт",
-    detail: "Насыщенный шоколадный вкус. Начинку, вес и декор можно обсудить индивидуально.",
-    category: "Торты",
-    tag: "Для праздника",
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
-  }
-];
+type Product = { id:string; name:string; description:string; category:string; base_price:number; image_url:string|null; lead_time_days:number; is_custom_order:boolean; };
+
 
 const filters = ["Все", "Торты", "Десерты"];
 
 export default function CatalogPage() {
   const [activeFilter, setActiveFilter] = useState("Все");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    getSupabaseBrowserClient().from("products").select("id,name,description,category,base_price,image_url,lead_time_days,is_custom_order").eq("is_active", true).order("sort_order")
+      .then(({ data }) => { if (alive) { setProducts((data || []) as Product[]); setLoaded(true); } });
+    return () => { alive = false; };
+  }, []);
   const visibleProducts = useMemo(
     () => activeFilter === "Все" ? products : products.filter((product) => product.category === activeFilter),
-    [activeFilter]
+    [activeFilter, products]
   );
 
   return (
@@ -65,7 +53,7 @@ export default function CatalogPage() {
       <section className="container catalog-content" aria-label="Каталог десертов">
         <div className="catalog-toolbar">
           <div className="catalog-filters" aria-label="Фильтр по категориям">
-            {filters.map((filter) => (
+            {[...new Set([...filters, ...products.map((p) => p.category)])].map((filter) => (
               <button
                 className={`catalog-filter${activeFilter === filter ? " active" : ""}`}
                 type="button"
@@ -77,32 +65,29 @@ export default function CatalogPage() {
               </button>
             ))}
           </div>
-          <span className="catalog-count">{visibleProducts.length} {visibleProducts.length === 1 ? "позиция" : "позиции"}</span>
+          <span className="catalog-count">{loaded ? `${visibleProducts.length} позиций` : "Загружаем каталог…"}</span>
         </div>
 
         <div className="catalog-grid">
           {visibleProducts.map((product) => (
-            <article className="catalog-card" key={product.name}>
+            <article className="catalog-card" key={product.id}>
               <div className="catalog-card-image">
-                <img src={product.image} alt={product.name} />
-                <span className="catalog-card-label">{product.tag}</span>
+                {product.image_url ? <img src={product.image_url} alt={product.name} /> : <div className="catalog-image-placeholder">сахарОК</div>}
+                <span className="catalog-card-label">{product.is_custom_order ? "На заказ" : product.category}</span>
               </div>
               <div className="catalog-card-info">
                 <div className="catalog-card-title">
                   <h2>{product.name}</h2>
-                  <span>Цена по запросу</span>
+                  <span>{Number(product.base_price) > 0 ? `от ${new Intl.NumberFormat("ru-RU").format(Number(product.base_price))} ₽` : "Цена по запросу"}</span>
                 </div>
-                <p>{product.detail}</p>
+                <p>{product.description || `Минимальный срок изготовления — ${product.lead_time_days} дн. Стоимость и время получения согласуем.`}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="catalog-note">
-          Обратите внимание: фотографии и позиции сейчас демонстрационные. Это не подтверждение
-          наличия готового изделия. Срок изготовления, состав, стоимость и время получения
-          согласуем индивидуально после обращения.
-        </div>
+        {loaded && products.length === 0 && <div className="catalog-note">Каталог скоро наполнится авторскими изделиями. Пока можно оформить индивидуальный запрос.</div>}
+        <div className="catalog-note">Наличие, свободное время изготовления и получения подтверждаются при оформлении заявки. Дополнительный декор и индивидуальный дизайн рассчитываются отдельно.</div>
 
         <div className="catalog-bottom">
           <div>
