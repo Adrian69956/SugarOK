@@ -30,14 +30,14 @@ export default function Home() {
       <header className="container header">
         <a className="brand" href="#" aria-label="сахарОК — на главную">сахар<span>ОК</span></a>
         <nav className="nav" aria-label="Основная навигация">
-          <a href="#catalog">Каталог</a>
+          <a href="/catalog">Каталог</a>
           <a href="#custom">На заказ</a>
           <a href="#about">О нас</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <div className="header-actions">
           <a href="#contacts">Войти</a>
-          <a className="bag-link" href="#catalog" aria-label="Корзина">Корзина <span className="bag-count">0</span></a>
+          <a className="bag-link" href="/catalog" aria-label="Каталог">Каталог <span className="bag-count">0</span></a>
           <a className="mobile-menu" aria-label="Перейти к каталогу" href="#catalog">☰</a>
         </div>
       </header>
@@ -48,7 +48,7 @@ export default function Home() {
           <h1 className="display">Сладкое<br />искусство<br /><em>быть собой.</em></h1>
           <p className="hero-description">Создаём десерты, в которых есть настроение, характер и немного волшебства. Вручную, с любовью и вниманием к каждой детали.</p>
           <div className="hero-buttons">
-            <a className="button button-dark" href="#catalog">Выбрать десерт</a>
+            <a className="button button-dark" href="/catalog">Выбрать десерт</a>
             <a className="button button-outline" href="#custom">Заказать торт</a>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function Home() {
             <div className="eyebrow">Выбрали для вас</div>
             <h2 className="display">Сладкие фавориты</h2>
           </div>
-          <a className="text-link" href="#custom">Весь каталог скоро</a>
+          <a className="text-link" href="/catalog">Смотреть каталог</a>
         </div>
         <div className="product-grid">
           {products.map((product) => (
