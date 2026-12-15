@@ -323,3 +323,7 @@ button { font: inherit; }
 .catalog-addon-list input { margin-top:3px; accent-color:#76513d; }
 .catalog-addon-list span { display:flex; justify-content:space-between; gap:10px; width:100%; }
 .catalog-addon-list b { white-space:nowrap; font-weight:600; }
+
+.contact-change { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+.contact-change h3 { margin:0 0 10px; font:22px var(--font-display),Georgia,serif; font-weight:500; }
+.contact-change .button { margin-top:4px; }
