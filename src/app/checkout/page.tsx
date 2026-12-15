@@ -26,7 +26,7 @@ export default function CheckoutPage(){
  const {data,error:err}=await supabase.rpc("create_customer_order",{p_items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity,addon_ids:x.addon_ids||[]})),p_fulfillment:fulfillment,p_requested_date:date,p_slot_id:slot,p_customer_name:name,p_customer_phone:phone,p_customer_email:email||null,p_delivery_address:fulfillment==="delivery"?address:null,p_customer_note:note||null});
  if(err){setError(err.message.includes("дневной лимит")||err.message.includes("недоступны")||err.message.includes("недоступно")?err.message:"Не удалось оформить заявку: "+err.message);setSaving(false);return;}
  await supabase.functions.invoke("order-notifications",{body:{order_id:data.id,event:"created"}});
- writeCart([]);setMessage("Заявка №"+data.order_number+" оформлена.");router.push("/account?order="+data.id);setSaving(false);
+ writeCart([]);setMessage("Заявка №"+data.order_number+" оформлена.");router.push("/order?id="+data.id);setSaving(false);
  }
  if(loading)return <main className="auth-shell"><div className="auth-card">Подготавливаем оформление…</div></main>;
  return <main className="account-shell"><header className="container header account-header"><Link className="brand" href="/">сахар<span>ОК</span></Link><nav className="nav"><Link href="/catalog">Каталог</Link><Link href="/account">Личный кабинет</Link></nav></header><section className="container account-content"><div className="eyebrow">сахарОК · оформление</div><h1 className="display">Оформление заказа.</h1>
