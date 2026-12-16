@@ -381,3 +381,15 @@ button { font: inherit; }
 @media(max-width:390px){.miniapp-product-image{height:155px}.miniapp-product-info h3{font-size:19px}.miniapp-product-info{padding:10px}}
 
 .miniapp-link-message { margin:12px 0 0; padding:10px 12px; background:#edf1e7; color:#536246; font-size:10px; line-height:1.6; }
+
+
+/* Compact warm homepage and clear customer actions */
+.home-contact-link { display:inline-block; margin-top:22px; color:#805b43; font-size:11px; border-bottom:1px solid #cbb7a5; padding-bottom:5px; }
+.home-quick-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:20px 0 74px; }
+.home-quick-links>a { display:grid; gap:9px; padding:22px 18px; background:#fffdf9; border:1px solid var(--line); }
+.home-quick-links>a>span { color:#a17c61; font:22px var(--font-display),Georgia,serif; }
+.home-quick-links strong { font:500 20px var(--font-display),Georgia,serif; }
+.home-quick-links small { color:var(--muted); font-size:10px; line-height:1.6; }
+.home-quick-links>a:hover { border-color:#b99b82; background:#fbf8f2; }
+@media(max-width:800px){.home-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.home-quick-links{gap:8px;padding:12px 0 48px}.home-quick-links>a{padding:16px 13px}.home-quick-links strong{font-size:18px}.hero{min-height:auto;padding-block:28px 42px;gap:24px}.hero-copy{padding:20px 0}.hero-visual{height:340px}.header{height:72px}.nav{display:none}}
