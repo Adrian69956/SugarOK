@@ -10,6 +10,7 @@ type Mode = "email" | "phone";
 export default function RegisterPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("email");
+  const [nextPath, setNextPath] = useState("/account");
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -26,6 +27,8 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => { setNextPath(nextPath); }, []);
 
   useEffect(() => () => {
     if (pollRef.current) clearInterval(pollRef.current);
