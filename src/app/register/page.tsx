@@ -231,7 +231,7 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="auth-bottom">Уже есть аккаунт? <Link href={"/login?next=" + encodeURIComponent(new URLSearchParams(window.location.search).get("next") || "/account")}>Войти</Link></p>
+        <p className="auth-bottom">Уже есть аккаунт? <Link href={"/login?next=" + encodeURIComponent(nextPath)}>Войти</Link></p>
         <Link className="auth-back" href="/">← Вернуться на главную</Link>
       </section>
     </main>
