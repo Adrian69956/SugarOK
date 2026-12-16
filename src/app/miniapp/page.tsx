@@ -106,12 +106,6 @@ export default function TelegramMiniAppPage() {
         </div>
       </section>}
       {view === "catalog" && <div className="miniapp-back-row"><button onClick={() => setView("menu")}>← Главное меню</button><Link href="/custom-order">Индивидуальный заказ</Link></div>}
-      {false && <section className="miniapp-custom">
-        <span className="miniapp-eyebrow">Особенный повод?</span>
-        <h2>Создадим торт<br /><em>по вашей идее.</em></h2>
-        <p>Расскажите о вкусе, весе, оформлении и дате — кондитер свяжется с вами для согласования.</p>
-        <Link href="/custom-order">Оформить индивидуальный заказ</Link>
-      </section>}
       <footer className="miniapp-footer"><Link href="/catalog">Полная версия сайта</Link><span>Новосибирск · сахарОК</span></footer>
       <div className="miniapp-bottom-bar">
         <Link href={signedIn ? "/account" : "/login?next=/miniapp"}>{signedIn ? "Мой кабинет" : "Войти / регистрация"}</Link>
