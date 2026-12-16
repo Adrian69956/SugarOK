@@ -28,7 +28,7 @@ export default function RegisterPage() {
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => { setNextPath(nextPath); }, []);
+  useEffect(() => { setNextPath(new URLSearchParams(window.location.search).get("next") || "/account"); }, []);
 
   useEffect(() => () => {
     if (pollRef.current) clearInterval(pollRef.current);
