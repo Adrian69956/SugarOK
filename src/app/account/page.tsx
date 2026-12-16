@@ -53,7 +53,8 @@ export default function AccountPage() {
         supabase.from("profiles").select("id, first_name, last_name, email, phone, marketing_consent").eq("id", user.id).single(),
         supabase.from("orders").select("id,order_number,status,requested_date,fulfillment,total,created_at").order("created_at", { ascending:false }),
         supabase.from("user_notifications").select("id,title,body,created_at,read_at").order("created_at", { ascending:false }).limit(10),
-        supabase.from("custom_order_requests").select("id,event_date,status,desired_weight,portions,estimated_price,created_at").order("created_at",{ascending:false})
+        supabase.from("custom_order_requests").select("id,event_date,status,desired_weight,portions,estimated_price,created_at").order("created_at",{ascending:false}),
+        supabase.from("customer_notification_preferences").select("reminder_hours,status_notifications").eq("user_id", user.id).maybeSingle()
       ]);
       if (alive) { setOrders((orderRows || []) as CustomerOrder[]); setNotifications(notificationRows || []); setCustomRequests((customRows||[]) as CustomRequest[]); if(preferences){setReminderHours(String(preferences.reminder_hours??24));setStatusNotifications(Boolean(preferences.status_notifications));} }
       if (!alive) return;
