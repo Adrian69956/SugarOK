@@ -6,7 +6,7 @@ import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 type Order={id:string;order_number:number;status:string;requested_date:string;fulfillment:string;customer_name:string;customer_phone:string;delivery_address:string|null;customer_note:string|null;total:number;payment_instructions:string|null;};
 type Item={id:string;product_name:string;quantity:number;unit_price:number;addons:any;line_total:number};
 type Message={id:string;sender_id:string;message:string;created_at:string};
-const labels:Record<string,string>={pending:"Ожидает согласования",confirmed:"Подтверждён",in_production:"В производстве",ready:"Готов к получению",completed:"Завершён",cancelled:"Отменён"};
+const labels:Record<string,string>={pending:"Ожидает подтверждения",confirmed:"Подтверждён",in_production:"В производстве",ready:"Готов к получению",completed:"Завершён",cancelled:"Отменён"};
 const money=(n:number)=>new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0}).format(Number(n)||0);
 export default function OrderPage(){
  const router=useRouter();const [id,setId]=useState("");
